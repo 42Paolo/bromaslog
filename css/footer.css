@@ -2,11 +2,14 @@
  * The footer: the last thing on the page, white (the same white as the second page, #fff, with the same ink, #0a0b0d).
  * It is made the way the rest of the site is made: sizes are calc(N * var(--vr)) at the design size, small labels in IBM Plex Mono,
  * everything else in Helvetica Neue, hairlines instead of boxes, and the content appears with the site's own reveal (data-reveal, js/site.js).
+ * Kept minimal on purpose:
  *
- *   1. Contact: the title and three columns (design office, registered office, operating site), the way the black page is set in columns.
- *   2. Funding: three levels, each under a hairline: the CarbonTwist logo, the band of the Coesione Italia 21-27 logos, the band of the
- *      POR CreO 2014-2020 logos. The bands are the official ones, unchanged (assets/images/funding/*.svg, converted from the PDFs of the
- *      Regione Toscana kits). On a phone a band is shown in two parts that can be read (the same file, cropped here with --x / --w / --W / --H).
+ *   1. Main: on the left the two paragraphs about learning and updating, on the right the contacts in three columns
+ *      (design office, registered office, operating site).
+ *   2. Funding: a single band under a hairline, the POR CreO 2014-2020 one (POR CreO, Unione Europea, Repubblica Italiana, Regione
+ *      Toscana), the official file unchanged (assets/images/funding/*.svg, converted from the Regione Toscana kit). On a phone it is
+ *      shown in two parts that can be read (the same file, cropped here with --x / --w / --W / --H).
+ *      The other logos that used to be here (CarbonTwist, Coesione Italia 21-27) are kept in source/footer-logos-removed/.
  *   3. Bar: the Bromaslog mark, copyright, privacy, back to top.
  */
 .site-footer {
@@ -20,16 +23,25 @@
 .site-footer a { color: inherit; text-decoration: none; }
 .site-footer img { display: block; max-width: 100%; height: auto; }
 
-/* ---- 1. contact ---- */
-.sf__contact {
+/* ---- 1. main: text on the left, contacts on the right ---- */
+.sf__main {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: calc(24 * var(--vr));
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: calc(96 * var(--vr));
   align-items: start;
-  padding-top: calc(32 * var(--vr));
+  padding-top: calc(40 * var(--vr));
   border-top: 1px solid rgba(10, 11, 13, .14);
 }
-.sf__title { margin: 0; font-weight: 500; font-size: calc(60 * var(--vr)); line-height: .98; letter-spacing: -.03em; }
+.sf__about { max-width: calc(560 * var(--vr)); }
+.sf__lead { margin: 0; font: 400 calc(17 * var(--vr)) / 1.6 var(--font-sans); color: rgba(10, 11, 13, .82); text-wrap: pretty; }
+.sf__lead + .sf__lead { margin-top: calc(22 * var(--vr)); }
+
+.sf__contact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: calc(24 * var(--vr));
+  align-items: start;
+}
 .sf__label {
   margin: 0 0 calc(18 * var(--vr));
   font: 400 calc(12 * var(--vr)) / 1.4 var(--font-mono);
@@ -37,7 +49,7 @@
   text-transform: uppercase;
   opacity: .55;
 }
-.sf__text { margin: 0; font: 400 calc(18 * var(--vr)) / 1.45 var(--font-sans); font-style: normal; color: rgba(10, 11, 13, .82); }
+.sf__text { margin: 0; font: 400 calc(16 * var(--vr)) / 1.5 var(--font-sans); font-style: normal; color: rgba(10, 11, 13, .82); }
 .sf__text > span, .sf__text > a { display: block; width: fit-content; }
 .sf__text--links { margin-top: calc(18 * var(--vr)); }
 .sf__text > a {
@@ -48,13 +60,11 @@
 .sf__text > a:focus-visible { outline: 2px solid #0a0b0d; outline-offset: 4px; }
 
 /* ---- 2. funding ---- */
-.sf__funding { margin-top: calc(120 * var(--vr)); }
-.sf__level { padding: calc(36 * var(--vr)) 0; border-top: 1px solid rgba(10, 11, 13, .14); }
-.sf__project { display: block; width: calc(330 * var(--vr)); max-width: 100%; }
+.sf__funding { margin-top: calc(96 * var(--vr)); padding: calc(36 * var(--vr)) 0 0; border-top: 1px solid rgba(10, 11, 13, .14); }
 .sf__band { display: block; width: 100%; }
 .sf__band .sf__full { width: 100%; }
 .sf__crop { display: none; }
-.sf__band:focus-visible, .sf__project:focus-visible { outline: 2px solid #0a0b0d; outline-offset: 6px; }
+.sf__band:focus-visible { outline: 2px solid #0a0b0d; outline-offset: 6px; }
 
 /* ---- 3. bar ---- */
 .sf__bar {
@@ -82,13 +92,13 @@
 /* ---- phone ---- */
 @media (max-width: 767px) {
   .site-footer { padding: calc(104 * var(--vr)) var(--pad-x) calc(24 * var(--vr)); }
-  .sf__contact { grid-template-columns: 1fr; padding-top: calc(28 * var(--vr)); }
-  .sf__title { font-size: calc(35 * var(--vr)); margin-bottom: calc(40 * var(--vr)); }
+  .sf__main { grid-template-columns: 1fr; padding-top: calc(32 * var(--vr)); }
+  .sf__about { max-width: none; }
+  .sf__lead { font-size: calc(16 * var(--vr)); }
+  .sf__contact { grid-template-columns: 1fr; margin-top: calc(48 * var(--vr)); }
   .sf__col { padding-top: calc(24 * var(--vr)); margin-top: calc(24 * var(--vr)); border-top: 1px solid rgba(10, 11, 13, .14); }
-  .sf__text { font-size: calc(16 * var(--vr)); }
-  .sf__funding { margin-top: calc(72 * var(--vr)); }
-  .sf__level { padding: calc(28 * var(--vr)) 0; }
-  .sf__project { width: calc(240 * var(--vr)); }
+  .sf__col:first-child { margin-top: 0; }
+  .sf__funding { margin-top: calc(64 * var(--vr)); padding-top: calc(28 * var(--vr)); }
 
   /* the band, in two parts at the same scale: the whole band would be too small to read */
   .sf__band { display: flex; flex-direction: column; gap: calc(20 * var(--vr)); }
